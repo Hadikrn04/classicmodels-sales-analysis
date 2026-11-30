@@ -1,0 +1,38 @@
+# Classic Models Sales Performance & Profitability Analysis (2003–2005)
+
+## 📌 Project Overview
+Proyek ini merupakan analisis penjualan dan profitabilitas *end-to-end* pada **Classic Models**, sebuah perusahaan distributor B2B miniatur koleksi (*die-cast scale models*). Analisis dilakukan menggunakan **SQL (MariaDB)** untuk ekstraksi serta pembersihan data transaksional, dan **Microsoft Excel** untuk pemodelan Pivot Table serta pembuatan dashboard interaktif.
+
+### 🎯 Tujuan Bisnis
+1. Mengevaluasi total pendapatan (*revenue*), keuntungan bersih (*profit*), dan volume unit terjual secara keseluruhan.
+2. Mengidentifikasi pola tren penjualan bulanan dan efek musiman (*seasonality*).
+3. Menilai kontribusi performa dan margin keuntungan di setiap kategori lini produk (*product line*).
+4. Memetakan 10 negara pasar utama berdasarkan nilai omzet dan frekuensi pesanan.
+
+---
+
+## 📊 Interactive Excel Dashboard
+![Dashboard Penjualan Classic Models](dashboard_penjualan.png)
+
+> **Fitur Dashboard:** Dilengkapi dengan *Slicer* dinamis berdasarkan **Tahun** dan **Kategori Produk (`productLine`)** yang terhubung langsung ke seluruh KPI Card dan grafik visualisasi. File interaktif dapat diunduh langsung pada repository ini (`Dashboard_ClassicModels.xlsx`).
+
+---
+
+## 🛠️ Tools & Proses Pengerjaan
+* **SQL (MariaDB / MySQL):** Menggabungkan 4 tabel relasional (`orders`, `orderdetails`, `products`, `customers`), memfilter transaksi valid dengan mengecualikan status *Cancelled* dan *Disputed*, serta menghitung metrik turunan (`total_omzet` dan `total_profit`).
+* **Microsoft Excel:** Melakukan standarisasi tipe data numerik dan format mata uang USD (`$`), menyusun 3 tabel agregasi menggunakan **Pivot Table**, serta merancang *Combo Chart* (*Primary & Secondary Axis*) dan **Slicer** interaktif.
+
+---
+
+## 🔍 Key Findings & Business Insights
+1. **Profitabilitas Bisnis Sangat Sehat:** Selama periode 2003–Mei 2005, perusahaan membukukan **Total Omzet sebesar $9,30 juta** dan **Total Profit $3,71 juta** dari **102.285 unit** terjual (margin keuntungan bersih mencapai **39,8%**).
+2. **Lonjakan Musiman di Kuartal IV:** Penjualan menunjukkan pola musiman yang konsisten pada 2003 dan 2004, di mana transaksi mulai menanjak di bulan Oktober dan memuncak tajam pada bulan **November** (~$1 juta/bulan, atau >3x lipat rata-rata bulan normal) menjelang musim liburan akhir tahun.
+3. **Dominasi Lini Produk Otomotif Klasik:** Kategori **Classic Cars** menjadi kontributor terbesar dengan menyumbang ~40% dari total omzet (~$3,7 juta; 34.749 unit), diikuti oleh **Vintage Cars** (~$1,75 juta). Sementara kategori **Trains** mencatatkan performa terendah (2.699 unit).
+4. **Konsentrasi Pasar Utama di Amerika & Eropa:** **USA** mendominasi pasar global dengan omzet melampaui **$3,2 juta** dan hampir 1.000 frekuensi pesanan, disusul oleh **Spain** (~$1 juta) dan **France** (~$980 ribu).
+
+---
+
+## 💡 Actionable Recommendations
+* **Manajemen Inventaris Musiman:** Meningkatkan kapasitas stok gudang dan kesiapan rantai pasok mulai bulan Agustus–September untuk mengantisipasi lonjakan permintaan di Kuartal IV, serta menerapkan promo paket *early-bird* pada Kuartal I–II untuk menjaga arus kas saat *low season*.
+* **Optimasi Portofolio Produk:** Memprioritaskan ketersediaan stok pada lini *Classic Cars* dan *Vintage Cars*, serta menerapkan strategi *product bundling* untuk mempercepat perputaran stok pada lini bervolume rendah seperti *Trains* dan *Ships*.
+* **Program Retensi Pasar Inti:** Memfokuskan program loyalitas B2B bagi distributor utama di USA, Spanyol, dan Prancis guna mempertahankan pangsa pasar terbesar perusahaan.
